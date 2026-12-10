@@ -31,19 +31,39 @@
         body {
             color: #fff;
             font-family: 'Inter', sans-serif;
-            height: 100vh;
             margin: 0;
-            overflow: hidden; 
             background: transparent;
         }
 
-        .content-scroll { 
-            overflow-y: auto; 
-            height: 100vh; 
-            padding-right: 20px; 
-            scrollbar-width: thin;
-            scrollbar-color: #444 #0a0a0a;
+        /* Desktop Scroll Locking vs Mobile Natural Scroll */
+        @media (min-width: 769px) {
+            body {
+                height: 100vh;
+                overflow: hidden;
+            }
+            .content-scroll { 
+                overflow-y: auto; 
+                height: 100vh; 
+                padding-right: 20px; 
+                scrollbar-width: thin;
+                scrollbar-color: #444 #0a0a0a;
+            }
         }
+
+        @media (max-width: 768px) {
+            body {
+                height: auto;
+                min-height: 100vh;
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+            .content-scroll {
+                overflow-y: visible;
+                height: auto;
+                padding-right: 0;
+            }
+        }
+
         .content-scroll::-webkit-scrollbar { width: 8px; }
         .content-scroll::-webkit-scrollbar-track { background: rgba(0,0,0,0.5); }
         .content-scroll::-webkit-scrollbar-thumb {
@@ -95,42 +115,56 @@
         .reveal-text { animation: slideIn 0.8s ease-out forwards; }
         @keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
 
+        /* Horizontal Nav Scrollbar Hide on Mobile */
+        .mobile-nav-scroll::-webkit-scrollbar { display: none; }
+        .mobile-nav-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
         @media (max-width: 768px) {
-            .research-card {
-                padding: 24px !important; 
-                border-radius: 20px !important;
+            .main-research-card {
+                padding: 20px !important; 
+                border-radius: 24px !important;
             }
-            .research-card h3 { font-size: 14px !important; }
+            .preview-subcard {
+                padding: 12px !important;
+                border-radius: 18px !important;
+            }
+            .research-card h3 { font-size: 14px !important; line-height: 1.4 !important; }
             .research-card p, .research-card li { 
                 font-size: 12px !important; 
-                line-height: 1.5 !important; 
+                line-height: 1.55 !important; 
             }
             .spaced-list li { margin-bottom: 12px !important; }
+            .collab-img-wrap {
+                padding: 12px 0 !important;
+            }
+            .collab-img-wrap img {
+                width: 94% !important;
+            }
         }
     </style>
 </head>
 
-<body class="p-6 md:p-12">
+<body class="p-4 sm:p-6 md:p-12">
     <div id="tsparticles"></div>
 
-    <div class="max-w-[1800px] mx-auto flex flex-col md:flex-row gap-8 md:gap-16 h-full items-start">
-        <nav class="w-full md:w-64 space-y-6 md:space-y-12 shrink-0">
-            <h1 class="text-3xl">Sonrisa Watts</h1>
-            <ul class="space-y-6">
-                <li><a href="index.html" class="text-[9px] tracking-[0.3em] uppercase opacity-50 hover:opacity-100 transition">Home</a></li>
-                <li><a href="#" class="text-[9px] tracking-[0.3em] uppercase opacity-50 hover:opacity-100 transition">About</a></li>
-                <li><a href="#" class="text-[9px] tracking-[0.3em] uppercase opacity-50 hover:opacity-100 transition">Methods</a></li>
-                <li><a href="#" class="text-[9px] tracking-[0.3em] uppercase opacity-50 hover:opacity-100 transition">PrePrint</a></li>
-                <li><a href="#" class="text-[9px] tracking-[0.3em] uppercase opacity-50 hover:opacity-100 transition">Ethics</a></li>
-                <li><a href="accomplishments.html" class="text-[9px] tracking-[0.3em] uppercase opacity-50 hover:opacity-100 transition">Accomplishments</a></li>
-                <li><a href="#" class="text-[9px] tracking-[0.3em] uppercase opacity-50 hover:opacity-100 transition">Contact</a></li>
-                <li><a href="https://www.sonrisawatts.com/" class="text-[9px] tracking-[0.3em] uppercase opacity-50 hover:opacity-100 transition">sonrisawattsarchive.com: Personal Pictures: Family, Fun Videos and more!</a></li>
+    <div class="max-w-[1800px] mx-auto flex flex-col md:flex-row gap-4 md:gap-16 h-full items-start">
+        <nav class="w-full md:w-64 space-y-4 md:space-y-12 shrink-0">
+            <h1 class="text-2xl md:text-3xl">Sonrisa Watts</h1>
+            <ul class="flex flex-row md:flex-col overflow-x-auto md:overflow-visible gap-5 md:gap-0 md:space-y-6 pb-2 md:pb-0 border-b border-white/10 md:border-none mobile-nav-scroll items-center md:items-start">
+                <li class="shrink-0"><a href="index.html" class="text-[9px] tracking-[0.3em] uppercase opacity-50 hover:opacity-100 transition whitespace-nowrap">Home</a></li>
+                <li class="shrink-0"><a href="#" class="text-[9px] tracking-[0.3em] uppercase opacity-50 hover:opacity-100 transition whitespace-nowrap">About</a></li>
+                <li class="shrink-0"><a href="#" class="text-[9px] tracking-[0.3em] uppercase opacity-50 hover:opacity-100 transition whitespace-nowrap">Methods</a></li>
+                <li class="shrink-0"><a href="#" class="text-[9px] tracking-[0.3em] uppercase opacity-50 hover:opacity-100 transition whitespace-nowrap">PrePrint</a></li>
+                <li class="shrink-0"><a href="#" class="text-[9px] tracking-[0.3em] uppercase opacity-50 hover:opacity-100 transition whitespace-nowrap">Ethics</a></li>
+                <li class="shrink-0"><a href="accomplishments.html" class="text-[9px] tracking-[0.3em] uppercase opacity-50 hover:opacity-100 transition whitespace-nowrap">Accomplishments</a></li>
+                <li class="shrink-0"><a href="#" class="text-[9px] tracking-[0.3em] uppercase opacity-50 hover:opacity-100 transition whitespace-nowrap">Contact</a></li>
+                <li class="shrink-0"><a href="https://www.sonrisawatts.com/" class="text-[9px] tracking-[0.3em] uppercase opacity-50 hover:opacity-100 transition whitespace-nowrap">sonrisawattsarchive.com: Personal Pictures: Family, Fun Videos and more!</a></li>
             </ul>
         </nav>
 
         <main class="flex-grow content-scroll w-full">
-            <section class="space-y-16 md:space-y-32 py-12 md:py-24 max-w-4xl mx-auto">
-                <div class="research-card neon-glow w-full p-8 md:p-12">
+            <section class="space-y-12 md:space-y-32 py-4 md:py-24 max-w-4xl mx-auto">
+                <div class="research-card main-research-card neon-glow w-full p-8 md:p-12">
                     <p class="text-[9px] md:text-[10px] uppercase text-zinc-500 tracking-[0.2em] mb-4">GLOBAL BENCHMARK & CURRICULUM INTEGRATION</p>
                     <h3 class="text-xl md:text-2xl text-white mb-2">EMOTION ENCODED X STANFORD SCHOOL OF MEDICINE COLLABORATION</h3>
                     <p class="text-[10px] uppercase text-zinc-400 tracking-[0.2em] mb-8">Accomplishments: Emotion Encoded x Stanford School of Medicine Collaboration</p>
@@ -156,6 +190,93 @@
                                 <li>Collaborative Partnership: Facilitating the institutional integration and adoption of findings into curriculum to establish a permanent case study for AI implementation.</li>
                                 <li>Provided localized qualitative datasets and thematic analyses to architect frameworks for calibrating human-AI trust among medical specialists, translating regional data into scalable insights for clinical automation and global health delivery within resource-constrained environments.</li>
                                 <li>Formulated the international distribution framework and scaling the curriculum directly to global medical faculties, universities, ministries, and departments of health.</li>
+                                <li>Co-authoring a first-author peer-reviewed manuscript with Stanford Faculty on Caribbean physician perspectives on clinical AI trust.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="collab-img-wrap" style="width: 100%; border-bottom: 1px solid rgba(255, 255, 255, 0.05); background: #000; display: flex; justify-content: center; padding: 20px 0; margin-top: 30px;">
+                        <img src="images/Emotion_Encoded_x_Stanford_University_Collaboration.jpg" 
+                             alt="Sonrisa Watts- Emotion Encoded, Stanford School of Medicine Collaboration, Stanford University, Curriculum" 
+                             style="width: 70%; max-width: 600px; height: auto; display: block; object-fit: contain;">
+                    </div>
+
+                    <div class="collab-img-wrap" style="width: 100%; border-bottom: 1px solid rgba(255, 255, 255, 0.05); background: #000; display: flex; justify-content: center; padding: 20px 0;">
+                        <img src="images/Emotionencodedxstanfordcollab.jpg" 
+                             alt="Sonrisa Watts- Emotion Encoded, Stanford School of Medicine Collaboration, Stanford University, Curriculum" 
+                             style="width: 70%; max-width: 600px; height: auto; display: block; object-fit: contain;">
+                    </div>
+
+                    <!-- Side-by-Side 2-Column Grid on Mobile & Desktop -->
+                    <div class="grid grid-cols-2 gap-3 md:gap-6 mt-8 md:mt-12">
+                        <div class="research-card preview-subcard neon-glow p-3 md:p-6 text-center flex flex-col justify-between">
+                            <div class="text-[8px] md:text-[9px] uppercase tracking-[0.15em] md:tracking-[0.3em] text-zinc-400 font-semibold mb-3 md:mb-4">PREVIEW // CURRICULUM</div>
+                            <div class="glass-luxury relative group overflow-hidden rounded-[14px] md:rounded-[20px] shadow-2xl border border-white/10 h-28 md:h-60 flex items-center justify-center neon-glow mb-4 md:mb-6">
+                                <span class="text-[8px] md:text-[9px] uppercase tracking-[0.2em] md:tracking-[0.3em] text-white/70 font-light italic px-1">[ Preview Pending ]</span>
+                            </div>
+                            <a href="#" class="inline-block w-full glass-luxury px-2 py-2.5 md:px-10 md:py-4 rounded-full border border-white/10 hover:bg-white/10 transition-all duration-300">
+                                <span class="text-[8px] md:text-[10px] uppercase tracking-[0.12em] md:tracking-[0.3em] text-white font-medium block">View Curriculum →</span>
+                            </a>
+                        </div>
+
+                        <div class="research-card preview-subcard neon-glow p-3 md:p-6 text-center flex flex-col justify-between">
+                            <div class="text-[8px] md:text-[9px] uppercase tracking-[0.15em] md:tracking-[0.3em] text-zinc-400 font-semibold mb-3 md:mb-4">PREVIEW // MANUSCRIPT</div>
+                            <div class="glass-luxury relative group overflow-hidden rounded-[14px] md:rounded-[20px] shadow-2xl border border-white/10 h-28 md:h-60 flex items-center justify-center neon-glow mb-4 md:mb-6">
+                                <span class="text-[8px] md:text-[9px] uppercase tracking-[0.2em] md:tracking-[0.3em] text-white/70 font-light italic px-1">[ Preview Pending ]</span>
+                            </div>
+                            <a href="#" class="inline-block w-full glass-luxury px-2 py-2.5 md:px-10 md:py-4 rounded-full border border-white/10 hover:bg-white/10 transition-all duration-300">
+                                <span class="text-[8px] md:text-[10px] uppercase tracking-[0.12em] md:tracking-[0.3em] text-white font-medium block">View Manuscript →</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 md:mt-16 text-center text-[9px] uppercase tracking-[0.3em] text-zinc-500">
+                        Sonrisa Watts // Emotion Encoded // 2026
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        tsParticles.load("tsparticles", {
+            particles: {
+                number: { value: 60, density: { enable: true, value_area: 800 } },
+                color: { value: "#ffffff" },
+                shape: { type: "circle" },
+                opacity: { value: 0.3, random: true },
+                size: { value: 2, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#ffffff",
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 1,
+                    direction: "none",
+                    random: true,
+                    out_mode: "out"
+                }
+            },
+            interactivity: {
+                detect_on: "window",
+                events: {
+                    onhover: { enable: true, mode: "grab" },
+                    onclick: { enable: true, mode: "push" }
+                },
+                modes: {
+                    grab: { distance: 200, line_linked: { opacity: 0.5 } }
+                }
+            },
+            retina_detect: true
+        });
+    </script>
+</body>
+</html>
+s, ministries, and departments of health.</li>
                                 <li>Co-authoring a first-author peer-reviewed manuscript with Stanford Faculty on Caribbean physician perspectives on clinical AI trust.</li>
                             </ul>
                         </div>
